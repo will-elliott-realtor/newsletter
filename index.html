@@ -95,5 +95,20 @@
 
 </div>
 
+<script>
+/* Auto-height: tells the website how tall this newsletter is, so the
+   embed box on willelliottrealtor.com fits the content with no blank space. */
+(function(){
+  function send(){
+    var h=Math.ceil(document.body.getBoundingClientRect().height);
+    try{parent.postMessage({nlHeight:h},"*");}catch(e){}
+  }
+  window.addEventListener("load",send);
+  window.addEventListener("resize",send);
+  document.addEventListener("toggle",send,true);
+  if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}
+  send();
+})();
+</script>
 </body>
 </html>
