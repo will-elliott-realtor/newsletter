@@ -8,11 +8,11 @@
 <base target="_top">
 <style>
   html,body{margin:0;padding:0;background:transparent !important;color-scheme:normal;}
-  .wl{font-family:Georgia,'Times New Roman',serif;max-width:960px;margin:0 auto;padding:20px;color:#FFFFFF;text-align:center;}
-  .wl h2{margin:0 0 24px 0;font-size:30px;color:#FFFFFF;}
-  .wl .item{max-width:600px;margin:0 auto 32px auto;}
+  .wl{font-family:Georgia,'Times New Roman',serif;max-width:960px;margin:0 auto;padding:8px 20px 12px 20px;color:#FFFFFF;text-align:center;}
+  .wl h2{margin:0 0 16px 0;font-size:30px;color:#FFFFFF;}
+  .wl .item{max-width:600px;margin:0 auto 20px auto;}
   .wl img{display:block;margin:0 auto;width:100%;max-width:150px;height:auto;border-radius:8px;border:0;}
-  .wl .addr{display:inline-block;margin-top:12px;color:#FFFFFF;font-weight:bold;text-decoration:underline;font-size:20px;line-height:1.35;}
+  .wl .addr{display:inline-block;margin-top:10px;color:#FFFFFF;font-weight:bold;text-decoration:underline;font-size:20px;line-height:1.35;}
   .wl .foot{font-size:14px;color:#FFFFFF;margin:4px 0 0 0;}
 </style>
 </head>
@@ -35,7 +35,7 @@ var LISTINGS = [
       '<a class="addr" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a></div>';
   }).join("");
   document.getElementById("list").innerHTML = html || '<p style="font-size:17px;">No listings right now. Check back soon.</p>';
-  var send = function () { try { parent.postMessage({ nlHeight: document.documentElement.scrollHeight }, "*"); } catch (e) {} };
+  var send = function () { try { var h = Math.ceil(document.querySelector(".wl").getBoundingClientRect().bottom); parent.postMessage({ nlHeight: h }, "*"); } catch (e) {} };
   send(); window.addEventListener("load", send); window.addEventListener("resize", send);
   Array.prototype.forEach.call(document.images, function (im) { im.addEventListener("load", send); });
 })();
