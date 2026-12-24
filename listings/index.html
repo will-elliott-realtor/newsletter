@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current Listings | Will Elliott, REALTOR | Key Realty</title>
+<base target="_top">
+<style>
+  html,body{margin:0;padding:0;background:transparent;color-scheme:normal;}
+  .wl{font-family:Georgia,'Times New Roman',serif;max-width:960px;margin:0 auto;padding:20px;color:#FFFFFF;text-align:center;}
+  .wl h2{margin:0 0 24px 0;font-size:30px;color:#FFFFFF;}
+  .wl .item{max-width:600px;margin:0 auto 32px auto;}
+  .wl img{display:block;margin:0 auto;width:100%;max-width:600px;height:auto;border-radius:8px;border:0;}
+  .wl .addr{display:inline-block;margin-top:12px;color:#FFFFFF;font-weight:bold;text-decoration:underline;font-size:20px;line-height:1.35;}
+  .wl .foot{font-size:14px;color:#FFFFFF;margin:4px 0 0 0;}
+</style>
+</head>
+<body>
+<div class="wl">
+  <h2>View My Current Listings</h2>
+  <div id="list"></div>
+  <p class="foot">Listed by Will Elliott, REALTOR &middot; Key Realty</p>
+</div>
+<script>
+// EDIT HERE: one line per listing: [address, listing link, photo file in img/ ("" for none)]
+var LISTINGS = [
+  ["719 County Road 15, South Point, OH 45680", "https://williamelliott.ikeyrealty.com/p/719-County-Road-15-South-Point-OH-45680/dmgid_191293484", ""]
+];
+(function () {
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var html = LISTINGS.filter(function (l) { return l[0] && /^https:\/\//.test(l[1]); }).map(function (l) {
+    return '<div class="item">' +
+      (l[2] ? '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener"><img src="img/' + esc(l[2]) + '" alt="Photo of ' + esc(l[0]) + '"></a>' : '') +
+      '<a class="addr" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a></div>';
+  }).join("");
+  document.getElementById("list").innerHTML = html || '<p style="font-size:17px;">No listings right now. Check back soon.</p>';
+  var send = function () { try { parent.postMessage({ nlHeight: document.documentElement.scrollHeight }, "*"); } catch (e) {} };
+  send(); window.addEventListener("load", send); window.addEventListener("resize", send);
+  Array.prototype.forEach.call(document.images, function (im) { im.addEventListener("load", send); });
+})();
+</script>
+</body>
+</html>
